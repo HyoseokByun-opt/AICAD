@@ -131,6 +131,7 @@ def installed_models() -> list[dict]:
             "min_vram_gb": prof.get("min_vram_gb", round(size * 1.25, 1)),
             "rank": prof.get("rank", 10), "target": prof.get("target", ""),
             "license": meta.get("license") or prof.get("license", ""),
+            "template_kwargs": meta.get("template_kwargs") or prof.get("template_kwargs") or {},
         })
     return out
 
@@ -387,7 +388,8 @@ class Engine:
         body = {"messages": messages, "stream": True, "max_tokens": int(max_tokens),
                 "temperature": temperature, "top_p": top_p, "top_k": top_k,
                 "presence_penalty": presence_penalty, "min_p": 0.0,
-                "chat_template_kwargs": {"enable_thinking": bool(thinking)},
+                "chat_template_kwargs": {**((self.model or {}).get("template_kwargs") or {}),
+                                         "enable_thinking": bool(thinking)},
                 "timings_per_token": False, "cache_prompt": True}
         req = urllib.request.Request(f"http://127.0.0.1:{self.port}/v1/chat/completions",
                                      data=json.dumps(body).encode("utf-8"),

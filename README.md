@@ -244,6 +244,8 @@ vision model can be placed in `models/`.
 
 | Profile | Model (all Apache-2.0) | Weights + vision projector | Context | Intended GPU | On the release |
 |---|---|---|---|---|---|
+| `qwen3.8-27b-q6` | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B), Q6_K ([unsloth GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF)) | 22.0 + 0.9 GB | 65 536 | 48 GB (RTX 6000 Ada) | Hugging Face |
+| `qwen3.8-27b-q4` | Qwen3.8-27B, Q4_K_M | 16.6 + 0.9 GB | 32 768 | 24 GB (RTX 4090) | Hugging Face |
 | `qwen3.6-27b-q6` | [Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B), Q6_K ([unsloth GGUF](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF)) | 22.5 + 0.9 GB | 65 536 | 48 GB (RTX 6000 Ada) | yes, in parts |
 | `qwen3.6-27b-q4` | Qwen3.6-27B, Q4_K_M | 16.8 + 0.9 GB | 32 768 | 24 GB (RTX 4090) | yes, in parts |
 | `qwen3.6-35b-a3b-q4` | [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), Q4_K_M ([unsloth GGUF](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)) | 22.1 + 0.9 GB | 65 536 | 48 GB, optional, faster | Hugging Face |
@@ -251,9 +253,13 @@ vision model can be placed in `models/`.
 | `qwen3.5-9b-q4` | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B), Q4_K_M | 5.7 + 0.9 GB | 32 768 | 8-16 GB or CPU | Hugging Face |
 | `qwen3.5-4b` | [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), Q4_K_M | 2.7 + 0.7 GB | 16 384 | CPU trial only | yes, in parts |
 
-Qwen3.6-27B (Qwen team, Alibaba Cloud) is a dense vision-language model with a native context of 262 144 tokens. It
-is the largest model of its series that fits both a 48 GB and a 24 GB card with the context the pipeline needs
-(drawing image, specification, script, comparison image); the quantisation is chosen per card. Reasoning
+Qwen3.8-27B and Qwen3.6-27B (Qwen team, Alibaba Cloud) are dense vision-language models with a native context of
+262 144 tokens and the same architecture. They are the largest models of their series that fit both a 48 GB and a
+24 GB card with the context the pipeline needs (drawing image, specification, script, comparison image); the
+quantisation is chosen per card. Qwen3.8-27B is the newer one and is preferred when both are installed: its
+publisher reports clear gains in image-to-code, visual reasoning and coding over Qwen3.6-27B (for example
+Vision2Web 62.9 against 45.0, LiveCodeBench v6 90.3 against 83.9). The release parts carry Qwen3.6-27B;
+Qwen3.8-27B is downloaded from Hugging Face with `3_GET_AI_MODEL.bat` (choices 1-3). Reasoning
 ("thinking") is used for reading, writing and changes, and switched off for error correction; each can be set on the
 AI tab. On the CPU engine reasoning is always off.
 
@@ -350,8 +356,8 @@ is checked against its SHA-256 checksum before it is unpacked; a damaged or miss
 be deleted afterwards.
 
 **Option C - download directly (working PC with internet).** Double-click `3_GET_AI_MODEL.bat` and choose 1 (RTX
-4090), 2 (RTX 6000 Ada), 3 (both) or 8 (automatic for this PC's GPU) to download from Hugging Face, or 11 / 12 / 13
-for the same models from the GitHub release. Downloads resume after an interruption and every file is checked. Behind
+4090), 2 (RTX 6000 Ada), 3 (both) or 8 (automatic for this PC's GPU) to download Qwen3.8-27B from Hugging Face, 9 / 10
+for the previous Qwen3.6-27B, or 11 / 12 / 13 for the Qwen3.6-27B and trial parts of the GitHub release. Downloads resume after an interruption and every file is checked. Behind
 a company proxy, set it first in the same command prompt: `set HTTPS_PROXY=http://proxy.example.com:8080`.
 
 ### Step 4 - Install
@@ -498,9 +504,30 @@ The drawing sets were read reliably. The plans and the components show the limit
 reasoning: wrong orientations, components at the wrong size, and plans padded with duplicates (now merged). The
 pipeline caught the worst of it - placement corrections brought components from 372 % to 25 % off their place, and
 components that stayed far off became placeholders - and every run ended in a STEP assembly. The intended models
-(Qwen3.6-27B on a 24 or 48 GB GPU, with reasoning) are expected to plan and model considerably better and several times
-faster, but have not yet been measured; `python\python.exe tools\eval_examples.py` on the GPU PC runs all
-examples and reports time, components and the size error against the references.
+(Qwen3.8-27B or Qwen3.6-27B on a 24 or 48 GB GPU, with reasoning) are expected to plan and model considerably better
+and several times faster, but have not yet been measured; `python\python.exe tools\eval_examples.py` on the GPU PC
+runs all examples and reports time, components and the size error against the references.
+
+**On a public test set of single parts.** `tools/bench_drawings.py` compares AICAD with Ortho2CAD, an open
+research model (Qwen3-VL-8B trained to write CadQuery code from three-view drawings), on the dimensioned test
+drawings published with that model, against their STEP files. Both ran on the laptop CPU: Ortho2CAD at Q8_0 with its
+own settings, AICAD with the compact test model above (up to 5 build attempts per drawing).
+
+| | Ortho2CAD (specialist, 8B) | AICAD (compact test model) |
+|---|---|---|
+| Drawings | 20 | the first 10 of the same 20 |
+| Code that builds a solid | 20 of 20 | 7 of 10 |
+| Shape agreement with the size ignored (IoU after scaling, the measure of the Ortho2CAD paper) | 0.29 (paper: 0.30); 0.25 on the first 10 | 0.29 (0.41 for the models built) |
+| Agreement at true size (IoU) | 0.00 | 0.26; 2 of 10 exact |
+| Overall size, median error | 99 % | 53 % |
+| Time per drawing (CPU) | 13 min | 2 h 11 min |
+
+The specialist always writes code that builds, but it draws every part at a normalised size of about one unit and
+does not use the dimensions; its input is reduced to about 50 000 pixels (an A4 sheet to 256 x 160 px), too little
+to read them. Its models therefore cannot be used at true size, and it is not part of AICAD. AICAD reads the
+dimensions; with the compact model it failed on CadQuery errors in 3 of 10 drawings and got proportions wrong in
+others. Better results are to come from a stronger general model on the GPU PC (Qwen3.8-27B), not from the specialist.
+`python\python.exe tools\bench_drawings.py run aicad --data <test data folder> --n 20` repeats the measurement there.
 
 The accuracy of the AI depends on the model and on the drawing. Results are to be checked before use, on the
 Dimensions and Compare tabs and in the 3D view; values marked *ratio* or *assumed* deserve particular attention. A
@@ -518,14 +545,14 @@ app/web/        Flask server and user interface (three.js viewer, drawing viewer
 examples/       example drawings and descriptions with reference models
 models/         AI models (see models/README.md)
 tools/          get_model · make_model_parts · build_offline · make_release · make_examples · eval_examples
-                survey_test · replay_assembly_test
+                bench_drawings · survey_test · replay_assembly_test
 ```
 
 ## Open-source components
 
 | Component | Used for | Licence |
 |---|---|---|
-| [Qwen3.6-27B, Qwen3.6-35B-A3B, Qwen3.5-9B / 4B](https://huggingface.co/Qwen) (Qwen team, Alibaba Cloud) | reading drawings, planning, writing the model scripts | Apache-2.0 |
+| [Qwen3.8-27B, Qwen3.6-27B, Qwen3.6-35B-A3B, Qwen3.5-9B / 4B](https://huggingface.co/Qwen) (Qwen team, Alibaba Cloud) | reading drawings, planning, writing the model scripts | Apache-2.0 |
 | GGUF conversions by [Unsloth](https://huggingface.co/unsloth) and [ggml-org](https://huggingface.co/ggml-org) | the quantised model files | Apache-2.0 |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) (ggml-org) | running the model on the GPU or CPU; splitting it for the release | MIT |
 | [OpenCASCADE](https://dev.opencascade.org/) via [cadquery-ocp](https://github.com/CadQuery/OCP) | the geometry kernel: solids, booleans, STEP, hidden lines, offsets | LGPL-2.1 with exception |

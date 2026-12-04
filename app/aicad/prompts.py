@@ -13,6 +13,8 @@ from the viewer (depth), Z up.
 """
 from __future__ import annotations
 
+import re
+
 AXES = """Coordinate system (use it everywhere):
 - X: left to right in the FRONT view (width / length).
 - Y: depth, from the front of the object towards the back (left to right in the RIGHT view).
@@ -293,9 +295,31 @@ def repair_user(code: str, err: dict) -> str:
                      "thickness, select fewer edges, or remove the cosmetic fillet.")
     if "pending" in e.lower() or "No pending wires" in e:
         hints.append("extrude/cut needs a closed profile first (rect, circle, polyline(...).close()).")
-    if "no objects" in e.lower() or "Cannot find a solid" in e or "IndexError" in e:
+    if "Cannot find a solid" in e:
+        hints.append("cutThruAll(), cutBlind(), hole(), cboreHole() and cut() need a solid earlier in the same "
+                     "chain; a new cq.Workplane(...) with only a 2D sketch has none. Either chain them on the "
+                     "solid (body = body.faces('>Z').workplane().circle(r).cutThruAll()) or extrude the tool as "
+                     "its own solid and subtract it (tool = cq.Workplane('XY', origin=(x, y, z)).circle(r)"
+                     ".extrude(h); body = body.cut(tool)).")
+    elif "no objects" in e.lower() or "IndexError" in e:
         hints.append("A selector returned nothing or the stack has no solid: check faces/edges selectors "
                      "and use explicit workplanes with origin=(x, y, z).")
+    m = re.search(r"'(Workplane|Sketch|Shape|Solid|Face|Wire|Edge|Vector)' object has no attribute '(\w+)'", e)
+    if m:
+        hints.append(f"{m.group(1)} has no method {m.group(2)}(); use only existing CadQuery methods. 2D: rect, "
+                     "circle, ellipse, polygon(n_sides, diameter_across_corners) for a regular polygon (a "
+                     "hexagon with width across flats s: polygon(6, s / math.cos(math.pi / 6))), slot2D, "
+                     "polyline(...).close(), moveTo/lineTo/threePointArc. 3D: extrude, revolve, loft, sweep, "
+                     "box, cylinder, sphere, hole, cutThruAll, cutBlind, union, cut, intersect, fillet, chamfer, "
+                     "shell, mirror, translate, rotate.")
+    m = re.search(r"(\w+)\(\) got an unexpected keyword argument '(\w+)'", e)
+    if m:
+        hints.append(f"{m.group(1)}() takes no argument '{m.group(2)}': remove it, or move the profile with "
+                     "a workplane origin or .center(x, y) instead (polygon(n, d) is always centred; rect(w, h, "
+                     "centered=(True, False)) is the call with 'centered').")
+    if "cannot be interpreted as an integer" in e:
+        hints.append("Counts must be integers: range(int(n)), polygon(int(n), d), rarray(dx, dy, int(nx), "
+                     "int(ny)), polarArray(r, 0, 360, int(n)).")
     if "not allowed" in e:
         hints.append("Only cadquery and math may be imported; no file access.")
     if "produced no shape" in e or "no solid" in e:

@@ -7,10 +7,38 @@ and are checked after download (tools/get_model.py).
 Memory needed = weights + vision projector + context (KV cache) + about
 1.5 GB of work buffers. The 27B dense model is the strongest one that fits
 both a 48 GB and a 24 GB card; the quantisation is chosen per card.
+
+`template_kwargs` go to the model's chat template with every request.
+Qwen3.8 asks for the highest reasoning effort unless told otherwise; medium
+keeps the reasoning of each pipeline stage at the length of Qwen3.6.
 """
 from __future__ import annotations
 
 PROFILES = [
+    {
+        "id": "qwen3.8-27b-q6",
+        "name": "Qwen3.8-27B · Q6_K",
+        "target": "48 GB GPU (RTX 6000 Ada / A6000 Ada)",
+        "min_vram_gb": 30, "ctx": 65536, "image_max_tokens": 4096, "rank": 110,
+        "repo": "unsloth/Qwen3.8-27B-GGUF", "base": "Qwen/Qwen3.8-27B", "license": "Apache-2.0",
+        "template_kwargs": {"reasoning_effort": "medium"},
+        "files": [
+            ["Qwen3.8-27B-UD-Q6_K.gguf", 21980441504, "6cac55f876015d6d4b94b1656d23f79f424ac9b583652aedf0633dba116576a8"],
+            ["mmproj-F16.gguf", 927607488, "cbb841a9ee0636b2ec172f5bb8df2ea8dfeb01e90fe7c6126581d662a0b4e43e"],
+        ],
+    },
+    {
+        "id": "qwen3.8-27b-q4",
+        "name": "Qwen3.8-27B · Q4_K_M",
+        "target": "24 GB GPU (RTX 4090)",
+        "min_vram_gb": 20, "ctx": 32768, "image_max_tokens": 3072, "rank": 95,
+        "repo": "unsloth/Qwen3.8-27B-GGUF", "base": "Qwen/Qwen3.8-27B", "license": "Apache-2.0",
+        "template_kwargs": {"reasoning_effort": "medium"},
+        "files": [
+            ["Qwen3.8-27B-UD-Q4_K_M.gguf", 16564259744, "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529"],
+            ["mmproj-F16.gguf", 927607488, "cbb841a9ee0636b2ec172f5bb8df2ea8dfeb01e90fe7c6126581d662a0b4e43e"],
+        ],
+    },
     {
         "id": "qwen3.6-27b-q6",
         "name": "Qwen3.6-27B · Q6_K",
