@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-555555" alt="Windows 10 | 11 x64">
   <img src="https://img.shields.io/badge/runs-offline-2da44e" alt="runs offline">
   <img src="https://img.shields.io/badge/kernel-OpenCASCADE-0b62c4" alt="OpenCASCADE kernel">
-  <img src="https://img.shields.io/badge/AI-Qwen3.6%20vision%20(local)-8250df" alt="local vision-language model">
+  <img src="https://img.shields.io/badge/AI-Qwen3.8%20vision%20(local)-8250df" alt="local vision-language model">
   <img src="https://img.shields.io/badge/output-STEP%20%C2%B7%20beams%20%26%20shells-e8743b" alt="STEP and beam/shell models">
   <img src="https://img.shields.io/badge/license-MIT-2da44e" alt="MIT licence">
 </p>
@@ -244,10 +244,10 @@ vision model can be placed in `models/`.
 
 | Profile | Model (all Apache-2.0) | Weights + vision projector | Context | Intended GPU | On the release |
 |---|---|---|---|---|---|
-| `qwen3.8-27b-q6` | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B), Q6_K ([unsloth GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF)) | 22.0 + 0.9 GB | 65 536 | 48 GB (RTX 6000 Ada) | Hugging Face |
-| `qwen3.8-27b-q4` | Qwen3.8-27B, Q4_K_M | 16.6 + 0.9 GB | 32 768 | 24 GB (RTX 4090) | Hugging Face |
-| `qwen3.6-27b-q6` | [Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B), Q6_K ([unsloth GGUF](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF)) | 22.5 + 0.9 GB | 65 536 | 48 GB (RTX 6000 Ada) | yes, in parts |
-| `qwen3.6-27b-q4` | Qwen3.6-27B, Q4_K_M | 16.8 + 0.9 GB | 32 768 | 24 GB (RTX 4090) | yes, in parts |
+| `qwen3.8-27b-q6` | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B), Q6_K ([unsloth GGUF](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF)) | 22.0 + 0.9 GB | 65 536 | 48 GB (RTX 6000 Ada) | yes, in parts |
+| `qwen3.8-27b-q4` | Qwen3.8-27B, Q4_K_M | 16.6 + 0.9 GB | 32 768 | 24 GB (RTX 4090) | yes, in parts |
+| `qwen3.6-27b-q6` | [Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B), Q6_K ([unsloth GGUF](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF)) | 22.5 + 0.9 GB | 65 536 | 48 GB (RTX 6000 Ada), previous model | Hugging Face; in parts on release 0.1.0 |
+| `qwen3.6-27b-q4` | Qwen3.6-27B, Q4_K_M | 16.8 + 0.9 GB | 32 768 | 24 GB (RTX 4090), previous model | Hugging Face; in parts on release 0.1.0 |
 | `qwen3.6-35b-a3b-q4` | [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), Q4_K_M ([unsloth GGUF](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)) | 22.1 + 0.9 GB | 65 536 | 48 GB, optional, faster | Hugging Face |
 | `qwen3.6-35b-a3b-iq2` | Qwen3.6-35B-A3B, IQ2_XXS (projector Q8_0 by [ggml-org](https://huggingface.co/ggml-org/Qwen3.6-35B-A3B-GGUF)) | 10.8 + 0.6 GB | 32 768 | 12-16 GB, or CPU with 16 GB RAM | Hugging Face |
 | `qwen3.5-9b-q4` | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B), Q4_K_M | 5.7 + 0.9 GB | 32 768 | 8-16 GB or CPU | Hugging Face |
@@ -258,8 +258,8 @@ Qwen3.8-27B and Qwen3.6-27B (Qwen team, Alibaba Cloud) are dense vision-language
 24 GB card with the context the pipeline needs (drawing image, specification, script, comparison image); the
 quantisation is chosen per card. Qwen3.8-27B is the newer one and is preferred when both are installed: its
 publisher reports clear gains in image-to-code, visual reasoning and coding over Qwen3.6-27B (for example
-Vision2Web 62.9 against 45.0, LiveCodeBench v6 90.3 against 83.9). The release parts carry Qwen3.6-27B;
-Qwen3.8-27B is downloaded from Hugging Face with `3_GET_AI_MODEL.bat` (choices 1-3). Reasoning
+Vision2Web 62.9 against 45.0, LiveCodeBench v6 90.3 against 83.9). The parts of release 0.2.0 carry Qwen3.8-27B;
+Qwen3.6-27B remains available from Hugging Face (`3_GET_AI_MODEL.bat`, choices 9 and 10). Reasoning
 ("thinking") is used for reading, writing and changes, and switched off for error correction; each can be set on the
 AI tab. On the CPU engine reasoning is always off.
 
@@ -276,7 +276,7 @@ PC where it runs; the files are downloaded once on any PC with internet and copi
 | NVIDIA driver | 551.61 or newer (CUDA 12.4) | 551.61 or newer (CUDA 12.4) | - |
 | Memory (RAM) | 32 GB or more | 32 GB or more | 16 GB |
 | Free disk space | 25 GB | 30 GB | 8 GB |
-| AI model | `qwen3.6-27b-q4` (17.7 GB) | `qwen3.6-27b-q6` (23.5 GB) | `qwen3.5-4b` (3.4 GB) |
+| AI model | `qwen3.8-27b-q4` (17.5 GB) | `qwen3.8-27b-q6` (22.9 GB) | `qwen3.5-4b` (3.4 GB) |
 
 The driver version is shown by `nvidia-smi` in a command prompt (top line, "Driver Version").
 
@@ -286,10 +286,10 @@ Open the [latest release](https://github.com/HyoseokByun-opt/AICAD/releases/late
 
 | File | Needed | Content |
 |---|---|---|
-| `AICAD-0.1.0-offline-win64.zip` (about 1.1 GB) | always | the program, the Python 3.11 runtime, all packages, the three llama.cpp engines (CUDA, Vulkan, CPU), examples and documentation |
-| `AICAD-0.1.0-model-qwen3.6-27b-q4-part01of10.zip` ... `part10of10.zip` | RTX 4090 | Qwen3.6-27B Q4_K_M, split into parts below GitHub's 2 GiB limit per file |
-| `AICAD-0.1.0-model-qwen3.6-27b-q6-part01of13.zip` ... `part13of13.zip` | RTX 6000 Ada | Qwen3.6-27B Q6_K, likewise |
-| `AICAD-0.1.0-model-qwen3.5-4b-part01of02.zip`, `part02of02.zip` | trial without GPU | Qwen3.5-4B Q4_K_M |
+| `AICAD-0.2.0-offline-win64.zip` (about 1.1 GB) | always | the program, the Python 3.11 runtime, all packages, the three llama.cpp engines (CUDA, Vulkan, CPU), examples and documentation |
+| `AICAD-0.2.0-model-qwen3.8-27b-q4-part01of10.zip` ... `part10of10.zip` | RTX 4090 | Qwen3.8-27B Q4_K_M, split into parts below GitHub's 2 GiB limit per file |
+| `AICAD-0.2.0-model-qwen3.8-27b-q6-part01of13.zip` ... `part13of13.zip` | RTX 6000 Ada | Qwen3.8-27B Q6_K, likewise |
+| `AICAD-0.2.0-model-qwen3.5-4b-part01of02.zip`, `part02of02.zip` | trial without GPU | Qwen3.5-4B Q4_K_M |
 | `SHA256SUMS.txt` | recommended | the SHA-256 checksum of every file above |
 
 Download **every** part of the model you need - a model with a missing part does not start. The exact number of
@@ -299,7 +299,7 @@ downloaded if the same files are to serve both PCs.
 *Optional check.* In PowerShell, in the download folder:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\AICAD-0.1.0-offline-win64.zip
+Get-FileHash -Algorithm SHA256 .\AICAD-0.2.0-offline-win64.zip
 ```
 
 The value must equal the one next to the file name in `SHA256SUMS.txt`. (The installer in step 3, option B, checks
@@ -310,15 +310,15 @@ every model part automatically.)
 1. Copy the downloaded files to the working PC, for example into `C:\Users\<name>\Downloads\AICAD`.
 2. Create the folder `C:\AICAD`. Use a short path without spaces or non-English letters; avoid OneDrive and network
    folders (Windows limits paths to 260 characters, and the package has deep folders).
-3. *Recommended:* right-click `AICAD-0.1.0-offline-win64.zip` → **Properties** → tick **Unblock** at the bottom →
+3. *Recommended:* right-click `AICAD-0.2.0-offline-win64.zip` → **Properties** → tick **Unblock** at the bottom →
    **OK**. Windows marks downloaded files; unblocked, the .bat files start without a security question.
-4. Right-click `AICAD-0.1.0-offline-win64.zip` → **Extract All...** → in the dialog, replace the suggested folder with
+4. Right-click `AICAD-0.2.0-offline-win64.zip` → **Extract All...** → in the dialog, replace the suggested folder with
    `C:\AICAD` → **Extract**. No separate compression program is needed; Windows' own zip support is enough.
 
-The result is the program folder `C:\AICAD\AICAD-0.1.0\`:
+The result is the program folder `C:\AICAD\AICAD-0.2.0\`:
 
 ```
-C:\AICAD\AICAD-0.1.0\
+C:\AICAD\AICAD-0.2.0\
     1_INSTALL_OFFLINE.bat   2_RUN_AICAD.bat   3_GET_AI_MODEL.bat   4_SELF_TEST.bat   5_RUN_SERVER.bat
     app\  docs\  engine\  examples\  models\  runtime\  tools\  wheels\  README.md  LICENSE
 ```
@@ -327,42 +327,43 @@ C:\AICAD\AICAD-0.1.0\
 
 **Option A - unzip the parts by hand (Windows Explorer, no extra program).** Each part is an ordinary zip file of its
 own, not a split archive: it can be opened by Windows alone, in any order. Unzip *every* part of the model into the
-**same folder as in step 2** (`C:\AICAD`, not into `AICAD-0.1.0`):
+**same folder as in step 2** (`C:\AICAD`, not into `AICAD-0.2.0`):
 
-1. Right-click the first part, e.g. `AICAD-0.1.0-model-qwen3.6-27b-q4-part01of10.zip` → **Extract All...**
-2. Windows suggests a new folder named after the zip (`...\Downloads\AICAD-0.1.0-model-qwen3.6-27b-q4-part01of10`).
+1. Right-click the first part, e.g. `AICAD-0.2.0-model-qwen3.8-27b-q4-part01of10.zip` → **Extract All...**
+2. Windows suggests a new folder named after the zip (`...\Downloads\AICAD-0.2.0-model-qwen3.8-27b-q4-part01of10`).
    **Replace it with `C:\AICAD`** → **Extract**. With the suggested folder, every part would land somewhere else and
    the model would be incomplete.
 3. Repeat for every part (10 for the Q4 model, 13 for the Q6 model; Explorer extracts one zip at a time, about
    2-10 s each). If Windows asks whether to replace files, answer *Replace* - only the folders are shared.
 
-Each part already contains the path `AICAD-0.1.0\models\<profile>\`, so all pieces land together:
+Each part already contains the path `AICAD-0.2.0\models\<profile>\`, so all pieces land together:
 
 ```
-C:\AICAD\AICAD-0.1.0\models\qwen3.6-27b-q4\
-    Qwen3.6-27B-Q4_K_M-00001-of-00010.gguf
+C:\AICAD\AICAD-0.2.0\models\qwen3.8-27b-q4\
+    Qwen3.8-27B-UD-Q4_K_M-00001-of-00010.gguf
     ...
-    Qwen3.6-27B-Q4_K_M-00010-of-00010.gguf
+    Qwen3.8-27B-UD-Q4_K_M-00010-of-00010.gguf
     mmproj-F16.gguf
-    LICENSE-qwen3.6-27b-q4.txt
+    LICENSE-qwen3.8-27b-q4.txt
 ```
 
 The model stays split in these `-0000N-of-000NN.gguf` files; the engine reads them together as one model. Do not
 rename them.
 
 **Option B - let the installer check and unpack them.** Copy all parts and `SHA256SUMS.txt` into
-`C:\AICAD\AICAD-0.1.0\` (next to `3_GET_AI_MODEL.bat`), double-click `3_GET_AI_MODEL.bat` and choose **20**. Every part
+`C:\AICAD\AICAD-0.2.0\` (next to `3_GET_AI_MODEL.bat`), double-click `3_GET_AI_MODEL.bat` and choose **20**. Every part
 is checked against its SHA-256 checksum before it is unpacked; a damaged or missing part is named. The zip files can
 be deleted afterwards.
 
 **Option C - download directly (working PC with internet).** Double-click `3_GET_AI_MODEL.bat` and choose 1 (RTX
-4090), 2 (RTX 6000 Ada), 3 (both) or 8 (automatic for this PC's GPU) to download Qwen3.8-27B from Hugging Face, 9 / 10
-for the previous Qwen3.6-27B, or 11 / 12 / 13 for the Qwen3.6-27B and trial parts of the GitHub release. Downloads resume after an interruption and every file is checked. Behind
-a company proxy, set it first in the same command prompt: `set HTTPS_PROXY=http://proxy.example.com:8080`.
+4090), 2 (RTX 6000 Ada), 3 (both) or 8 (automatic for this PC's GPU) to download Qwen3.8-27B from Hugging Face,
+9 / 10 for the previous Qwen3.6-27B, or 11 / 12 / 13 for the same Qwen3.8-27B and trial models as parts of the GitHub
+release. Downloads resume after an interruption and every file is checked. Behind a company proxy, set it first in
+the same command prompt: `set HTTPS_PROXY=http://proxy.example.com:8080`.
 
 ### Step 4 - Install
 
-Double-click `C:\AICAD\AICAD-0.1.0\1_INSTALL_OFFLINE.bat`. It
+Double-click `C:\AICAD\AICAD-0.2.0\1_INSTALL_OFFLINE.bat`. It
 
 1. unpacks the Python 3.11.9 runtime into `python\` (nothing is installed in Windows itself),
 2. installs the bundled packages from `wheels\` without internet,
@@ -370,7 +371,7 @@ Double-click `C:\AICAD\AICAD-0.1.0\1_INSTALL_OFFLINE.bat`. It
    drawing import, lengths, the AI engines and the models found).
 
 This takes 2 to 5 minutes. The window ends with `5 passed, 0 failed` and, when a model is in place, lists it under
-`model ...` (for example `ok    model Qwen3.6-27B · Q4_K_M (16.8 GB)`). Press a key to close it. Deleting the `python\` folder undoes the installation; deleting `C:\AICAD` removes everything.
+`model ...` (for example `ok    model Qwen3.8-27B · Q4_K_M (16.6 GB)`). Press a key to close it. Deleting the `python\` folder undoes the installation; deleting `C:\AICAD` removes everything.
 
 ### Step 5 - Start
 
@@ -395,9 +396,11 @@ and the browser shows AICAD at `http://127.0.0.1:8100`.
 
 ### Updating and moving
 
-A new version is unpacked next to the old one (`C:\AICAD\AICAD-0.2.0\`). Copy the `models\` folder (or move it, to
-save space) and, to keep your projects, the `workspace\` folder from the old version; then run `1_INSTALL_OFFLINE.bat`
-of the new version. The project folder can also be set in Settings → Workspace.
+A new version is unpacked next to the old one (for example `C:\AICAD\AICAD-0.2.0\` next to `AICAD-0.1.0\`). Copy the
+`models\` folder (or move it, to save space) and, to keep your projects, the `workspace\` folder from the old version;
+then run `1_INSTALL_OFFLINE.bat` of the new version. The project folder can also be set in Settings → Workspace.
+Models of an earlier version keep working: with both Qwen3.6-27B and Qwen3.8-27B in `models\`, the newer one is used,
+and the older folder can be deleted.
 
 ### Troubleshooting
 
@@ -406,13 +409,13 @@ of the new version. The project folder can also be set in Settings → Workspace
 | "No AI model is installed" | `models\<profile>\` is missing, or a part was not unzipped. Check that every `-0000N-of-000NN.gguf` file and `mmproj-F16.gguf` are there (Settings → Installed AI models shows *incomplete*); unzip the missing part, or use option B, which names it. |
 | The engine does not start | Read the Engine log (bottom dock). Update the NVIDIA driver to 551.61 or newer. As a test, choose Settings → Engine → *Vulkan*. |
 | Very slow; the AI tab shows *CPU* | No NVIDIA GPU was found, or the driver is too old. With an RTX card, update the driver and restart AICAD. |
-| "out of memory" on the GPU | Another program uses the graphics memory, or the model is too large for the card: use `qwen3.6-27b-q4` on 24 GB cards, or lower Settings → Context length. |
+| "out of memory" on the GPU | Another program uses the graphics memory, or the model is too large for the card: use `qwen3.8-27b-q4` on 24 GB cards, or lower Settings → Context length. |
 | "file name too long" during installation | The folder path is too long: unpack to `C:\AICAD` as in step 2. |
-| The installation window closes at once | Run the .bat from a command prompt (`cmd`, `cd C:\AICAD\AICAD-0.1.0`, `1_INSTALL_OFFLINE.bat`) to read the message. |
+| The installation window closes at once | Run the .bat from a command prompt (`cmd`, `cd C:\AICAD\AICAD-0.2.0`, `1_INSTALL_OFFLINE.bat`) to read the message. |
 | Antivirus software blocks `llama-server.exe` | Allow `engine\cuda\llama-server.exe`; it is the unchanged llama.cpp server (MIT licence) and listens only on 127.0.0.1. |
 | The browser does not open | Open `http://127.0.0.1:8100` by hand. If port 8100 is taken, start `python\python.exe app\run_web.py --port 8101 --open` in the program folder. |
 | A model part is damaged | Its SHA-256 differs from `SHA256SUMS.txt`: download that part again (option B names it). |
-| The model parts ended up in folders such as `AICAD-0.1.0-model-...-part01of10\` | They were unzipped into the folder Windows suggests: move the `.gguf` files from each into `C:\AICAD\AICAD-0.1.0\models\<profile>\`, or unzip again to `C:\AICAD`, or use option B. |
+| The model parts ended up in folders such as `AICAD-0.2.0-model-...-part01of10\` | They were unzipped into the folder Windows suggests: move the `.gguf` files from each into `C:\AICAD\AICAD-0.2.0\models\<profile>\`, or unzip again to `C:\AICAD`, or use option B. |
 | "Windows protected your PC" when starting a .bat | The files came from the internet: click *More info* → *Run anyway*, or unblock the zip before unpacking (step 2). |
 
 ### From source (developers)

@@ -2,7 +2,7 @@
 
 AICAD(AI-assisted CAD Modelling)는 설비·부품 도면(PDF, 이미지, DXF)이나 글로 쓴 설명을 읽어 3D 솔리드 모델을
 만들고 STEP 파일로 내보내는 프로그램이다. 도면 판독과 모델 코드 작성은 PC의 GPU에서 실행되는 비전-언어 모델
-(Qwen3.6)이 맡고, 형상 생성은 OpenCASCADE 커널 위의 CadQuery가 맡는다. 모든 처리는 PC 안에서 이루어지며
+(Qwen3.8)이 맡고, 형상 생성은 OpenCASCADE 커널 위의 CadQuery가 맡는다. 모든 처리는 PC 안에서 이루어지며
 인터넷 연결이 필요하지 않다.
 
 ## 1. 구성
@@ -32,7 +32,7 @@ AICAD는 Windows 10/11(64비트)에서 동작한다. 실제로 사용하는 PC�
 | NVIDIA 드라이버 | 551.61 이상 (CUDA 12.4) | 551.61 이상 (CUDA 12.4) | - |
 | 메모리(RAM) | 32 GB 이상 | 32 GB 이상 | 16 GB |
 | 디스크 여유 공간 | 25 GB | 30 GB | 8 GB |
-| AI 모델 | `qwen3.6-27b-q4` (17.7 GB) | `qwen3.6-27b-q6` (23.5 GB) | `qwen3.5-4b` (3.4 GB) |
+| AI 모델 | `qwen3.8-27b-q4` (17.5 GB) | `qwen3.8-27b-q6` (22.9 GB) | `qwen3.5-4b` (3.4 GB) |
 
 드라이버 버전은 명령 프롬프트에서 `nvidia-smi`를 실행하면 첫 줄의 "Driver Version"으로 확인할 수 있다.
 
@@ -42,10 +42,10 @@ GitHub의 [최신 릴리스](https://github.com/HyoseokByun-opt/AICAD/releases/l
 
 | 파일 | 필요 여부 | 내용 |
 |---|---|---|
-| `AICAD-0.1.0-offline-win64.zip` (약 1.1 GB) | 항상 | 프로그램, Python 3.11 런타임, 모든 패키지, llama.cpp 엔진 3종(CUDA·Vulkan·CPU), 예제, 문서 |
-| `AICAD-0.1.0-model-qwen3.6-27b-q4-partXXofYY.zip` 전부 | RTX 4090 | Qwen3.6-27B Q4_K_M (GitHub 파일당 2 GiB 제한 때문에 여러 조각) |
-| `AICAD-0.1.0-model-qwen3.6-27b-q6-partXXofYY.zip` 전부 | RTX 6000 Ada | Qwen3.6-27B Q6_K |
-| `AICAD-0.1.0-model-qwen3.5-4b-part01of02.zip`, `part02of02.zip` | GPU 없는 PC | Qwen3.5-4B Q4_K_M (시험용) |
+| `AICAD-0.2.0-offline-win64.zip` (약 1.1 GB) | 항상 | 프로그램, Python 3.11 런타임, 모든 패키지, llama.cpp 엔진 3종(CUDA·Vulkan·CPU), 예제, 문서 |
+| `AICAD-0.2.0-model-qwen3.8-27b-q4-partXXofYY.zip` 전부 | RTX 4090 | Qwen3.8-27B Q4_K_M (GitHub 파일당 2 GiB 제한 때문에 여러 조각) |
+| `AICAD-0.2.0-model-qwen3.8-27b-q6-partXXofYY.zip` 전부 | RTX 6000 Ada | Qwen3.8-27B Q6_K |
+| `AICAD-0.2.0-model-qwen3.5-4b-part01of02.zip`, `part02of02.zip` | GPU 없는 PC | Qwen3.5-4B Q4_K_M (시험용) |
 | `SHA256SUMS.txt` | 권장 | 모든 파일의 SHA-256 체크섬 |
 
 모델은 조각을 **하나도 빠짐없이** 받아야 한다(파일 이름의 `partXXofYY`에서 YY가 전체 조각 수). 한 조각이라도
@@ -59,50 +59,51 @@ GitHub의 [최신 릴리스](https://github.com/HyoseokByun-opt/AICAD/releases/l
 1. 받은 파일을 사용할 PC로 옮긴다.
 2. `C:\AICAD` 폴더를 만든다. 공백이나 한글이 없는 짧은 경로를 쓴다. OneDrive나 네트워크 폴더는 피한다
    (Windows의 경로 길이 제한 260자 때문).
-3. (권장) `AICAD-0.1.0-offline-win64.zip`을 마우스 오른쪽 단추 → **속성** → 아래쪽 **차단 해제** 체크 → **확인**.
+3. (권장) `AICAD-0.2.0-offline-win64.zip`을 마우스 오른쪽 단추 → **속성** → 아래쪽 **차단 해제** 체크 → **확인**.
    인터넷에서 받은 파일 표시가 지워져 .bat 파일을 실행할 때 보안 경고가 나오지 않는다.
-4. `AICAD-0.1.0-offline-win64.zip`을 마우스 오른쪽 단추 → **압축 풀기...** → 대화상자에 제안된 폴더를 지우고
+4. `AICAD-0.2.0-offline-win64.zip`을 마우스 오른쪽 단추 → **압축 풀기...** → 대화상자에 제안된 폴더를 지우고
    `C:\AICAD` 입력 → **압축 풀기**. 별도의 압축 프로그램은 필요 없다(Windows 기본 기능으로 충분).
 
-그러면 프로그램 폴더 `C:\AICAD\AICAD-0.1.0\`이 생긴다. 이 안에 `1_INSTALL_OFFLINE.bat` 등 실행 파일과 `app\`,
+그러면 프로그램 폴더 `C:\AICAD\AICAD-0.2.0\`이 생긴다. 이 안에 `1_INSTALL_OFFLINE.bat` 등 실행 파일과 `app\`,
 `engine\`, `models\`, `examples\` 등의 폴더가 있다.
 
 ### 2.4 3단계 - AI 모델 넣기
 
 **방법 A - Windows 탐색기로 직접 풀기 (압축 프로그램 필요 없음).** 각 조각은 분할 압축이 아니라 **각각 독립된
 일반 zip 파일**이라 Windows만으로, 순서와 관계없이 하나씩 풀 수 있다. 모델 조각을 **모두** 2단계와 **같은 폴더**
-(`C:\AICAD`, `AICAD-0.1.0` 안이 아님)에 푼다.
+(`C:\AICAD`, `AICAD-0.2.0` 안이 아님)에 푼다.
 
-1. 첫 조각(예: `AICAD-0.1.0-model-qwen3.6-27b-q4-part01of10.zip`)을 마우스 오른쪽 단추 → **압축 풀기...**
-2. Windows가 zip 이름으로 된 새 폴더(`...\Downloads\AICAD-0.1.0-model-qwen3.6-27b-q4-part01of10`)를 제안한다.
+1. 첫 조각(예: `AICAD-0.2.0-model-qwen3.8-27b-q4-part01of10.zip`)을 마우스 오른쪽 단추 → **압축 풀기...**
+2. Windows가 zip 이름으로 된 새 폴더(`...\Downloads\AICAD-0.2.0-model-qwen3.8-27b-q4-part01of10`)를 제안한다.
    **이것을 지우고 `C:\AICAD`로 바꾼 뒤** → **압축 풀기**. 제안된 폴더 그대로 풀면 조각마다 다른 곳에 풀려 모델이
    완성되지 않는다.
 3. 나머지 조각도 모두 같은 방법으로 푼다 (Q4 모델 10개, Q6 모델 13개; 탐색기는 한 번에 하나씩, 각 2~10초).
    파일을 바꿀지 물으면 *바꾸기*를 고른다 (겹치는 것은 폴더뿐이다).
 
-각 조각 안에 이미 `AICAD-0.1.0\models\<모델 이름>\` 경로가 들어 있어서 모두 한곳에 모인다.
+각 조각 안에 이미 `AICAD-0.2.0\models\<모델 이름>\` 경로가 들어 있어서 모두 한곳에 모인다.
 
 ```
-C:\AICAD\AICAD-0.1.0\models\qwen3.6-27b-q4    Qwen3.6-27B-Q4_K_M-00001-of-000YY.gguf
+C:\AICAD\AICAD-0.2.0\models\qwen3.8-27b-q4    Qwen3.8-27B-UD-Q4_K_M-00001-of-000YY.gguf
     ...
     mmproj-F16.gguf
-    LICENSE-qwen3.6-27b-q4.txt
+    LICENSE-qwen3.8-27b-q4.txt
 ```
 
 모델은 `-0000N-of-000YY.gguf` 조각 그대로 두면 엔진이 하나의 모델로 읽는다. 이름을 바꾸지 않는다.
 
-**방법 B - 설치 도구로 검사하며 풀기.** 모든 조각과 `SHA256SUMS.txt`를 `C:\AICAD\AICAD-0.1.0\`
+**방법 B - 설치 도구로 검사하며 풀기.** 모든 조각과 `SHA256SUMS.txt`를 `C:\AICAD\AICAD-0.2.0\`
 (`3_GET_AI_MODEL.bat`이 있는 곳)에 복사하고 `3_GET_AI_MODEL.bat`을 실행해 **20**을 고른다. 각 조각을 체크섬으로
 검사한 뒤 풀며, 손상되거나 빠진 조각이 있으면 그 이름을 알려 준다. 끝나면 zip 파일은 지워도 된다.
 
 **방법 C - 사용할 PC에서 직접 내려받기 (인터넷 되는 경우).** `3_GET_AI_MODEL.bat`을 실행해 1(RTX 4090),
 2(RTX 6000 Ada), 3(둘 다), 8(이 PC의 GPU에 맞게 자동)을 고르면 Hugging Face에서 Qwen3.8-27B를, 9/10을 고르면 이전
-모델 Qwen3.6-27B를, 11/12/13을 고르면 GitHub 릴리스의 Qwen3.6-27B와 체험용 모델 조각을 받는다. 중단되어도 다시 실행하면 이어서 받고 모든 파일을 검사한다. 사내 프록시가 있으면 같은
-명령 프롬프트에서 먼저 `set HTTPS_PROXY=http://프록시주소:포트`를 실행한다.
+모델 Qwen3.6-27B를, 11/12/13을 고르면 같은 Qwen3.8-27B와 체험용 모델을
+GitHub 릴리스의 조각으로 받는다. 중단되어도 다시 실행하면 이어서 받고 모든 파일을 검사한다. 사내 프록시가 있으면
+같은 명령 프롬프트에서 먼저 `set HTTPS_PROXY=http://프록시주소:포트`를 실행한다.
 
 ### 2.5 4단계 - 설치
 
-`C:\AICAD\AICAD-0.1.0_INSTALL_OFFLINE.bat`을 더블클릭한다.
+`C:\AICAD\AICAD-0.2.0_INSTALL_OFFLINE.bat`을 더블클릭한다.
 
 1. Python 3.11.9 런타임을 `python\` 폴더에 푼다 (Windows에는 아무것도 설치하지 않는다).
 2. `wheels\`의 패키지를 인터넷 없이 설치한다.
@@ -110,7 +111,7 @@ C:\AICAD\AICAD-0.1.0\models\qwen3.6-27b-q4    Qwen3.6-27B-Q4_K_M-00001-of-000YY.
    길이 변환, AI 엔진, 찾은 모델)을 실행한다.
 
 2~5분 걸리며 창 끝에 `5 passed, 0 failed`가 나오고, 모델이 들어 있으면 `model ...` 줄에 표시된다
-(예: `ok    model Qwen3.6-27B · Q4_K_M (16.8 GB)`). 아무 키나 누르면 창이 닫힌다.
+(예: `ok    model Qwen3.8-27B · Q4_K_M (16.6 GB)`). 아무 키나 누르면 창이 닫힌다.
 `python\` 폴더를 지우면 설치 전 상태로 돌아가고, `C:\AICAD`를 지우면 모두 지워진다.
 
 ### 2.6 5단계 - 실행
@@ -134,8 +135,10 @@ C:\AICAD\AICAD-0.1.0\models\qwen3.6-27b-q4    Qwen3.6-27B-Q4_K_M-00001-of-000YY.
 
 ### 2.8 업데이트와 이동
 
-새 버전은 옛 버전 옆에 푼다(`C:\AICAD\AICAD-0.2.0\`). 옛 버전의 `models\` 폴더(공간을 아끼려면 이동)와,
-프로젝트를 유지하려면 `workspace\` 폴더를 새 버전으로 복사한 뒤 새 버전의 `1_INSTALL_OFFLINE.bat`을 실행한다.
+새 버전은 옛 버전 옆에 푼다(예: `AICAD-0.1.0\` 옆에 `C:\AICAD\AICAD-0.2.0\`). 옛 버전의 `models\` 폴더(공간을
+아끼려면 이동)와, 프로젝트를 유지하려면 `workspace\` 폴더를 새 버전으로 복사한 뒤 새 버전의
+`1_INSTALL_OFFLINE.bat`을 실행한다. 옛 버전의 모델도 그대로 쓸 수 있다. `models\`에 Qwen3.6-27B와 Qwen3.8-27B가
+함께 있으면 새 모델을 쓰며, 옛 모델 폴더는 지워도 된다.
 
 ## 3. 화면 구성
 

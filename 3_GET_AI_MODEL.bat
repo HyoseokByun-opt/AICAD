@@ -9,8 +9,8 @@ REM  only models\) to the offline PC. Downloads resume after an
 REM  interruption and every file or part is checked against its SHA-256.
 REM
 REM    3_GET_AI_MODEL.bat                            menu
-REM    3_GET_AI_MODEL.bat qwen3.6-27b-q4             one profile directly
-REM    3_GET_AI_MODEL.bat qwen3.6-27b-q4 --release   from the GitHub release
+REM    3_GET_AI_MODEL.bat qwen3.8-27b-q4             one profile directly
+REM    3_GET_AI_MODEL.bat qwen3.8-27b-q4 --release   from the GitHub release
 REM    3_GET_AI_MODEL.bat --parts D:\download        unpack parts in a folder
 REM  Pure ASCII on purpose: cmd.exe reads .bat files in the ANSI code page.
 REM ===================================================================
@@ -48,9 +48,9 @@ echo   9  previous 24 GB model      Qwen3.6-27B Q4_K_M    17.7 GB
 echo   10 previous 48 GB model      Qwen3.6-27B Q6_K      23.5 GB
 echo.
 echo   From the GitHub release instead of Hugging Face:
-echo   11 RTX 4090 model             (parts of the release)
-echo   12 RTX 6000 Ada model         (parts of the release)
-echo   13 CPU trial model            (parts of the release)
+echo   11 RTX 4090 model             (Qwen3.8-27B Q4_K_M, parts of the release)
+echo   12 RTX 6000 Ada model         (Qwen3.8-27B Q6_K, parts of the release)
+echo   13 CPU trial model            (Qwen3.5-4B, parts of the release)
 echo   20 unpack release parts that are already in this folder
 echo      (AICAD-*-model-*-part*.zip next to this file; SHA256SUMS.txt checks them)
 echo.
@@ -67,8 +67,8 @@ if "%CH%"=="5" set "PROF=qwen3.6-35b-a3b-iq2"
 if "%CH%"=="6" set "PROF=qwen3.5-9b-q4"
 if "%CH%"=="7" set "PROF=qwen3.5-4b"
 if "%CH%"=="8" set "PROF=auto"
-if "%CH%"=="11" set "PROF=qwen3.6-27b-q4 --release"
-if "%CH%"=="12" set "PROF=qwen3.6-27b-q6 --release"
+if "%CH%"=="11" set "PROF=qwen3.8-27b-q4 --release"
+if "%CH%"=="12" set "PROF=qwen3.8-27b-q6 --release"
 if "%CH%"=="13" set "PROF=qwen3.5-4b --release"
 if "%CH%"=="20" set "PROF=--parts ."
 if not defined PROF goto :nochoice

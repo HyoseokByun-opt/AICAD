@@ -1,11 +1,11 @@
 """Download AI models (and, if missing, the llama.cpp engines) for AICAD.
 
-    python tools/get_model.py qwen3.6-27b-q4          one profile
-    python tools/get_model.py qwen3.6-27b-q4 qwen3.6-27b-q6
+    python tools/get_model.py qwen3.8-27b-q4          one profile
+    python tools/get_model.py qwen3.8-27b-q4 qwen3.8-27b-q6
     python tools/get_model.py auto                    for the GPU of this PC
     python tools/get_model.py --list
     python tools/get_model.py --engine                llama.cpp builds into engine/
-    python tools/get_model.py qwen3.6-27b-q4 --release   the parts of the GitHub release instead
+    python tools/get_model.py qwen3.8-27b-q4 --release   the parts of the GitHub release instead
     python tools/get_model.py --parts D:/download     unpack release parts already downloaded
 
 Standard library only, so it runs in the bare Python runtime. Downloads

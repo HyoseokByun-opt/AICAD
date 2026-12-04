@@ -1,9 +1,9 @@
 """Pack AI models as release parts below GitHub's 2 GiB limit per file.
 
-    python tools/make_model_parts.py qwen3.6-27b-q4 qwen3.6-27b-q6 [--keep]
+    python tools/make_model_parts.py qwen3.8-27b-q4 qwen3.8-27b-q6 [--keep]
 
 The model file is split with llama.cpp's gguf-split into shards
-(Qwen3.6-27B-Q4_K_M-00001-of-00010.gguf, ...) that llama-server loads as
+(Qwen3.8-27B-UD-Q4_K_M-00001-of-00010.gguf, ...) that llama-server loads as
 one model, and every shard goes into a zip of its own:
 
     release/AICAD-<version>-model-<profile>-part01of10.zip

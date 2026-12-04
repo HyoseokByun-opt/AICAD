@@ -6,6 +6,6 @@ exports it as STEP. A local vision-language model served by llama.cpp reads
 the drawing and writes the model code; every step runs offline.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 APP_NAME = "AICAD"
 APP_FULL = "AI-assisted CAD Modelling"
