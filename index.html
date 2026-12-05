@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AICAD — AI-assisted CAD modelling · engineering drawings to STEP and beam/shell models</title>
-<meta name="description" content="AICAD turns engineering drawings (single parts, machines, plant structures, multi-sheet drawing sets) or descriptions into parametric 3D solids and exports STEP and beam/shell analysis models, with a local vision-language model (Qwen3.6 on llama.cpp) and the OpenCASCADE kernel. Offline, open source, MIT.">
-<meta name="keywords" content="AICAD, AI CAD, drawing to CAD, engineering drawing, STEP, CadQuery, OpenCASCADE, vision-language model, Qwen3.6, llama.cpp, offline, plant structure, steel structure, turbine, assembly, beam model, shell model, finite element, CalculiX">
+<meta name="description" content="AICAD turns engineering drawings (single parts, machines, plant structures, multi-sheet drawing sets) or descriptions into parametric 3D solids and exports STEP and beam/shell analysis models, with a local vision-language model (Qwen3.8 on llama.cpp) and the OpenCASCADE kernel. Offline, open source, MIT.">
+<meta name="keywords" content="AICAD, AI CAD, drawing to CAD, engineering drawing, STEP, CadQuery, OpenCASCADE, vision-language model, Qwen3.8, llama.cpp, offline, plant structure, steel structure, turbine, assembly, beam model, shell model, finite element, CalculiX">
 <meta name="author" content="Hyoseok Byun">
 <link rel="canonical" href="https://hyoseokbyun-opt.github.io/AICAD/">
 <meta property="og:type" content="website">
@@ -28,7 +28,7 @@
   "description": "Engineering drawings (single parts, machines, plant structures, multi-sheet sets) or descriptions to parametric 3D solids (STEP) and beam/shell analysis models, with a local vision-language model and the OpenCASCADE kernel.",
   "applicationCategory": "DesignApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "0.1.0",
+  "softwareVersion": "0.2.0",
   "license": "https://opensource.org/licenses/MIT",
   "url": "https://hyoseokbyun-opt.github.io/AICAD/",
   "downloadUrl": "https://github.com/HyoseokByun-opt/AICAD/releases/latest",
@@ -192,8 +192,8 @@
       <a class="btn" href="https://github.com/HyoseokByun-opt/AICAD/blob/main/docs/GUIDE_KO.md">Guide (Korean)</a>
       <a class="btn" href="https://github.com/HyoseokByun-opt/AICAD">Source code</a>
     </div>
-    <div class="meta"><b>Version 0.1.0</b> · Windows 10 / 11 · offline · MIT License ·
-      Qwen3.6 vision-language model on llama.cpp · CadQuery / OpenCASCADE</div>
+    <div class="meta"><b>Version 0.2.0</b> · Windows 10 / 11 · offline · MIT License ·
+      Qwen3.8 vision-language model on llama.cpp · CadQuery / OpenCASCADE</div>
     <figure class="banner shotframe"><img src="assets/ui_turbine.png" width="1600" height="960"
       alt="The AICAD workspace with the layout model of a 1925 turbine and generator unit, its components listed on the right"></figure>
   </div>
@@ -325,10 +325,10 @@
       CUDA 12.4. The model is chosen from the graphics memory of the PC.</p>
     <table class="bench">
       <tr><th>Graphics card</th><th>Model</th><th>Size</th><th>On the release</th></tr>
-      <tr><td>48 GB (RTX 6000 Ada / A6000 Ada)</td><td>Qwen3.6-27B, Q6_K</td><td>23.5 GB</td><td>13 parts</td></tr>
-      <tr><td>24 GB (RTX 4090)</td><td>Qwen3.6-27B, Q4_K_M</td><td>17.7 GB</td><td>10 parts</td></tr>
+      <tr><td>48 GB (RTX 6000 Ada / A6000 Ada)</td><td>Qwen3.8-27B, Q6_K</td><td>22.9 GB</td><td>13 parts</td></tr>
+      <tr><td>24 GB (RTX 4090)</td><td>Qwen3.8-27B, Q4_K_M</td><td>17.5 GB</td><td>10 parts</td></tr>
       <tr><td>none (trial)</td><td>Qwen3.5-4B, Q4_K_M</td><td>3.4 GB</td><td>2 parts</td></tr>
-      <tr><td>other</td><td>Qwen3.6-35B-A3B (Q4_K_M, IQ2_XXS), Qwen3.5-9B</td><td>6.6 - 23 GB</td><td>from Hugging Face</td></tr>
+      <tr><td>other</td><td>Qwen3.6-27B (previous model), Qwen3.6-35B-A3B (Q4_K_M, IQ2_XXS), Qwen3.5-9B</td><td>6.6 - 23.5 GB</td><td>from Hugging Face</td></tr>
     </table>
   </div>
 </section>
@@ -369,8 +369,16 @@
       <tr><td>Automatic transmission, 3 sheets</td><td>8 views on 3 sheets; 10 components</td><td>10 of 10</td><td>2 h</td></tr>
     </table>
     <p class="note" style="margin-top:10px">The drawing sets were read reliably and every run ended in a STEP assembly;
-      the small model got several components wrong in size or orientation. The intended Qwen3.6-27B on a 24 or 48 GB
+      the small model got several components wrong in size or orientation. The intended Qwen3.8-27B on a 24 or 48 GB
       GPU has not yet been measured on these sets.</p>
+    <table class="bench" style="margin-top:14px">
+      <tr><th>Single-part test drawings with dimensions</th><th>Builds</th><th>Shape, size ignored (IoU)</th><th>At true size (IoU)</th><th>Size error (median)</th></tr>
+      <tr><td>Ortho2CAD, a specialised 8B drawing-to-CAD research model (20 drawings)</td><td>20 of 20</td><td>0.29</td><td>0.00</td><td>99 %</td></tr>
+      <tr><td>AICAD with the compact test model (the first 10 of the same drawings)</td><td>7 of 10</td><td>0.29</td><td>0.26; 2 exact</td><td>53 %</td></tr>
+    </table>
+    <p class="note" style="margin-top:10px">The specialised model draws every part at a normalised size and does
+      not use the dimensions, so its models cannot be used at true size; AICAD reads them. Details in the
+      <a href="https://github.com/HyoseokByun-opt/AICAD#verification">README</a>.</p>
   </div>
 </section>
 
@@ -392,7 +400,7 @@
 <footer>
   <div class="wrap">
     <span>AICAD · AI-assisted CAD Modelling · Hyoseok Byun · MIT License</span>
-    <span>Qwen3.6 / Qwen3.5 (Apache-2.0) · llama.cpp (MIT) · CadQuery · OpenCASCADE · three.js</span>
+    <span>Qwen3.8 / Qwen3.6 / Qwen3.5 (Apache-2.0) · llama.cpp (MIT) · CadQuery · OpenCASCADE · three.js</span>
   </div>
 </footer>
 </body>
